@@ -50,21 +50,21 @@ The engine uses CSS custom properties (variables) as its API. Override these in 
 
 ### CSS Variable Reference
 
-| Variable                     | Default                       | Function                                       |
-| :--------------------------- | :---------------------------- | :--------------------------------------------- |
-| `--max-width-grid`           | `1840px`                      | Maximum width of the 12-column content zone    |
-| `--max-width-grid-condensed` | `1536px`                      | Max-width for `LayoutGridCondensed`            |
-| `--max-width-page`           | `1240px`                      | Max-width for inner content in `BasicPageRow`  |
-| `--grid-major`               | `#3a3a4a`                     | Color for outer borders and primary grid lines |
-| `--grid-minor`               | `#2a2a3a`                     | Color for internal guidelines and subtle lines |
-| `--bg-primary`               | `#14141c`                     | Main page background                           |
-| `--bg-secondary`             | `#1a1a24`                     | Alternate section background                   |
-| `--highlight-color`          | `#f5c0c0`                     | Accent color for focus states and selections   |
-| `--highlight-color-05`       | 5% opacity                    | Subtle highlight (CartesianGrid background)    |
-| `--highlight-color-20`       | 20% opacity                   | Stronger highlight (CartesianGrid gradient)    |
-| `--font-sans`                | `'Inter', sans-serif`         | Default body font                              |
-| `--font-serif`               | `'Playfair Display', serif`   | Heading font slot                              |
-| `--font-mono`                | `'JetBrains Mono', monospace` | Code/technical font                            |
+| Variable                        | Default                       | Function                                       |
+| :------------------------------ | :---------------------------- | :--------------------------------------------- |
+| `--ge-max-width-grid`           | `1840px`                      | Maximum width of the 12-column content zone    |
+| `--ge-max-width-grid-condensed` | `1536px`                      | Max-width for `LayoutGridCondensed`            |
+| `--ge-max-width-page`           | `1240px`                      | Max-width for inner content in `BasicPageRow`  |
+| `--ge-grid-major`               | `#3a3a4a`                     | Color for outer borders and primary grid lines |
+| `--ge-grid-minor`               | `#2a2a3a`                     | Color for internal guidelines and subtle lines |
+| `--ge-bg-primary`               | `#14141c`                     | Main page background                           |
+| `--ge-bg-secondary`             | `#1a1a24`                     | Alternate section background                   |
+| `--ge-highlight-color`          | `#f5c0c0`                     | Accent color for focus states and selections   |
+| `--ge-highlight-color-05`       | 5% opacity                    | Subtle highlight (CartesianGrid background)    |
+| `--ge-highlight-color-20`       | 20% opacity                   | Stronger highlight (CartesianGrid gradient)    |
+| `--ge-font-sans`                | `'Inter', sans-serif`         | Default body font                              |
+| `--ge-font-serif`               | `'Playfair Display', serif`   | Heading font slot                              |
+| `--ge-font-mono`                | `'JetBrains Mono', monospace` | Code/technical font                            |
 
 ### Customizing via CSS
 
@@ -72,9 +72,9 @@ Override in your global styles:
 
 ```css
 :root {
-  --grid-major: #your-brand-color;
-  --highlight-color: #your-accent-color;
-  --font-sans: "Your Font", sans-serif;
+  --ge-grid-major: #your-brand-color;
+  --ge-highlight-color: #your-accent-color;
+  --ge-font-sans: "Your Font", sans-serif;
 }
 ```
 
@@ -183,12 +183,12 @@ import { ContentMarginLine } from "gridelve";
 </LayoutSubgrid>;
 ```
 
-| Attribute     | Effect                                        |
-| :------------ | :-------------------------------------------- |
-| `data-right`  | Places line on right edge                     |
-| `data-minor`  | Uses `--grid-minor` instead of `--grid-major` |
-| `data-top`    | Adds top border                               |
-| `data-bottom` | Adds bottom border                            |
+| Attribute     | Effect                                              |
+| :------------ | :-------------------------------------------------- |
+| `data-right`  | Places line on right edge                           |
+| `data-minor`  | Uses `--ge-grid-minor` instead of `--ge-grid-major` |
+| `data-top`    | Adds top border                                     |
+| `data-bottom` | Adds bottom border                                  |
 
 **CheckeredMargin:**
 
@@ -227,7 +227,7 @@ A pre-built section template with optional visual features.
 
 | Prop            | Type      | Default | Description                                        |
 | :-------------- | :-------- | :------ | :------------------------------------------------- |
-| `topBorder`     | `boolean` | `false` | Adds a `--grid-major` border at the top            |
+| `topBorder`     | `boolean` | `false` | Adds a `--ge-grid-major` border at the top         |
 | `cartesianGrid` | `boolean` | `false` | Enables the coordinate background                  |
 | `fullWidth`     | `boolean` | `false` | Content spans full width (no max-width constraint) |
 | `className`     | `string`  | —       | Custom class for the inner container               |
@@ -471,7 +471,7 @@ import { paperTextureCssVars } from "gridelve";
 
 const TexturedCard = styled.div`
   position: relative;
-  background: var(--bg-secondary);
+  background: var(--ge-bg-secondary);
   padding: 2rem;
 
   &::before {
@@ -514,7 +514,7 @@ For quick prototyping or non-styled-components contexts:
 ```tsx
 import { paperTextureCssVars } from "gridelve";
 
-<div style={{ position: "relative", background: "var(--bg-primary)" }}>
+<div style={{ position: "relative", background: "var(--ge-bg-primary)" }}>
   <div
     style={{
       position: "absolute",

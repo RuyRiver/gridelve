@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import styled, { css } from 'styled-components';
 
 const UnitGrid = styled.div`
@@ -19,7 +19,7 @@ const UnitGrid = styled.div`
       white calc(100% - 1px),
       white
     );
-  mask-size: 32px 32px;
+  mask-size: var(--ge-cartesian-size) var(--ge-cartesian-size);
   mask-position: bottom center;
 `;
 

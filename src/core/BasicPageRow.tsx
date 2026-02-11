@@ -24,9 +24,9 @@ const Inner = styled(motion.div)<{ $fullWidth?: boolean }>`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: var(--max-width-page, 1240px);
+  max-width: var(--ge-max-width-page);
   width: 100%;
-  padding: 80px 40px;
+  padding: var(--ge-row-padding-y) var(--ge-row-padding-x);
   min-width: 0;
   position: relative;
   justify-self: center;

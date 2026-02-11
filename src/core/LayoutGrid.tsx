@@ -24,7 +24,7 @@ export interface LayoutGridProps {
  */
 export const LayoutGrid = styled.div<LayoutGridProps>`
   --columns: ${({ columns }) => columns || 12};
-  --content-width: min(96%, var(--max-width-grid, 1840px));
+  --content-width: min(var(--ge-grid-width-limit), var(--ge-max-width-grid));
   --content: repeat(var(--columns), calc(var(--content-width) / var(--columns)));
 
   display: grid;
@@ -85,6 +85,6 @@ export const LayoutSubgrid = styled.div<LayoutSubgridProps>`
  * A narrower variant of LayoutGrid for condensed content areas.
  */
 export const LayoutGridCondensed = styled(LayoutGrid)`
-  --content-width: min(calc(100% - 24px), var(--max-width-grid-condensed, 1536px));
+  --content-width: min(var(--ge-grid-condensed-limit), var(--ge-max-width-grid-condensed));
   grid-column: 2 / -2;
 `;

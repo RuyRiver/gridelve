@@ -49,9 +49,9 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     html, body {
-      background-color: var(--bg-primary);
-      color: var(--fg-primary, #e4e6ec);
-      font-family: var(--font-sans);
+      background-color: var(--ge-bg-primary);
+      color: var(--ge-fg-primary, #e4e6ec);
+      font-family: var(--ge-font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -66,12 +66,12 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     *:focus-visible {
-      outline: 2px solid var(--highlight-color);
+      outline: 2px solid var(--ge-highlight-color);
       outline-offset: 2px;
     }
 
     *::selection {
-      background: var(--highlight-color-20);
+      background: var(--ge-highlight-color-20);
     }
 
     p {
@@ -85,28 +85,43 @@ export const GlobalStyle = createGlobalStyle`
 
   @layer grid {
     :root {
-      /* Grid Layout Defaults - Override these in your app */
-      --max-width-grid: 1840px;
-      --max-width-grid-condensed: 1536px;
-      --max-width-page: 1240px;
-      
-      /* Grid Colors - Override these in your app */
-      --grid-major: #3a3a4a;
-      --grid-minor: #2a2a3a;
-      
-      /* Backgrounds - Override these in your app */
-      --bg-primary: #14141c;
-      --bg-secondary: #1a1a24;
-      
-      /* Highlight Colors - Override these in your app */
-      --highlight-color: #f5c0c0;
-      --highlight-color-05: color-mix(in srgb, var(--highlight-color) 5%, transparent);
-      --highlight-color-20: color-mix(in srgb, var(--highlight-color) 20%, transparent);
+      /* 
+       * Gridelve Engine Defaults 
+       * These are the "Invisible Defaults" that make the engine work out-of-the-box.
+       * Override these in your app's global CSS to customize the look.
+       */
 
-      /* Typography Slots - Override these in your app */
-      --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-      --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      /* Grid Dimensions & Spacing */
+      --ge-max-width-grid: 1840px;
+      --ge-max-width-grid-condensed: 1536px;
+      --ge-max-width-page: 1240px;
+      --ge-row-padding-y: 80px;
+      --ge-row-padding-x: 40px;
+      --ge-grid-width-limit: 96%;
+      --ge-grid-condensed-limit: calc(100% - 24px);
+      
+      /* Grid Colors */
+      --ge-grid-major: #3a3a4a;
+      --ge-grid-minor: #2a2a3a;
+      
+      /* Backgrounds */
+      --ge-bg-primary: #14141c;
+      --ge-bg-secondary: #1a1a24;
+      
+      /* Highlight Colors */
+      --ge-highlight-color: #f5c0c0;
+      --ge-highlight-color-05: color-mix(in srgb, var(--ge-highlight-color) 5%, transparent);
+      --ge-highlight-color-20: color-mix(in srgb, var(--ge-highlight-color) 20%, transparent);
+
+      /* Typography Slots */
+      --ge-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --ge-font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+      --ge-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Technical Elements */
+      --ge-cartesian-size: 32px;
+      --ge-paper-opacity: 0.15;
+      --ge-paper-blend: overlay;
     }
   }
 
