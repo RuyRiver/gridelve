@@ -1,0 +1,25 @@
+{
+  "name": "gridelve",
+  "version": "alpha-0.0.1",
+  "description": "Aesthetic 12-column grid system for React applications.",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["grid", "layout", "design-system", "react", "styled-components"],
+  "author": "Rodrigo Rivas (@rivasproduct) <hello@rodrigorivas.co>",
+  "license": "MIT",
+  "dependencies": {
+    "motion": "^12.0.0",
+    "polished": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "styled-components": "^6.0.0",
+    "utopia-core": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
