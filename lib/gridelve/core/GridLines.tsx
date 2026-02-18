@@ -18,7 +18,7 @@ export const ContentMarginLine = styled.div<{
   'data-right'?: boolean;
   'data-top'?: boolean;
 }>`
-  --border-color: var(--ge-grid-major);
+  --border-color: var(--grid-major);
 
   grid-column: 1;
   border-right: 1px solid var(--border-color);
@@ -31,15 +31,15 @@ export const ContentMarginLine = styled.div<{
   }
 
   &[data-minor] {
-    --border-color: var(--ge-grid-minor);
+    --border-color: var(--grid-minor);
   }
 
   &[data-top] {
-    border-top: 1px solid var(--ge-grid-minor);
+    border-top: 1px solid var(--grid-minor);
   }
 
   &[data-bottom] {
-    border-bottom: 1px solid var(--ge-grid-minor);
+    border-bottom: 1px solid var(--grid-minor);
   }
 `;
 
@@ -52,7 +52,7 @@ export const GridRule = styled.div<{
   align-self: stretch;
   justify-self: flex-end;
   width: 1px;
-  background-color: var(--ge-grid-minor);
+  background-color: var(--grid-minor);
   grid-column: ${({ $column }) => $column || 1} !important;
   transform: translateX(50%);
   grid-row: 1 / -1;
@@ -61,7 +61,7 @@ export const GridRule = styled.div<{
 /**
  * Generates a checkered pattern background image.
  */
-export function backgroundImageCheckered(color: string = 'var(--ge-grid-minor)'): string {
+export function backgroundImageCheckered(color: string = 'var(--grid-minor)'): string {
   const fill = encodeURIComponent(color);
   const size = 4;
   const rect1 = `<rect width="${size * 0.5}" height="${size * 0.5}" fill="${fill}" />`;
@@ -81,9 +81,20 @@ export const backgroundImageCheckeredCss = css`
  */
 export const CheckeredMargin = styled.div`
   position: relative;
-  background-image: ${backgroundImageCheckered()};
   grid-column: 1 / span 1;
-  border-right: 1px solid var(--ge-grid-major);
+  border-right: 1px solid var(--grid-major);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: var(--grid-minor);
+    -webkit-mask-image: ${backgroundImageCheckered('black')};
+    mask-image: ${backgroundImageCheckered('black')};
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
 
   &[data-right] {
     border-left: 1px solid var(--grid-major);
@@ -92,11 +103,11 @@ export const CheckeredMargin = styled.div`
   }
 
   &[data-border-top='major'] {
-    border-top: 1px solid var(--ge-grid-major);
+    border-top: 1px solid var(--grid-major);
   }
 
   &[data-border-top='minor'] {
-    border-top: 1px solid var(--ge-grid-minor);
+    border-top: 1px solid var(--grid-minor);
   }
 `;
 
@@ -108,8 +119,8 @@ export function backgroundImageHatched(): string {
     45deg,
     transparent 0px,
     transparent calc(var(--hatch-size, 6px) - 1px),
-    var(--hatch-color, var(--ge-bg-secondary)) calc(var(--hatch-size, 6px) - 1px),
-    var(--hatch-color, var(--ge-bg-secondary)) var(--hatch-size, 6px)
+    var(--hatch-color, var(--bg-secondary)) calc(var(--hatch-size, 6px) - 1px),
+    var(--hatch-color, var(--bg-secondary)) var(--hatch-size, 6px)
   )`;
 }
 
@@ -118,8 +129,8 @@ export function backgroundImageHatched(): string {
  */
 export const cssDotGrid = css`
   background-image: radial-gradient(
-    var(--ge-grid-minor),
-    var(--ge-grid-minor) 1px,
+    var(--grid-minor),
+    var(--grid-minor) 1px,
     transparent 1px,
     transparent
   );

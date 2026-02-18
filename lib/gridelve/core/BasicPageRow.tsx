@@ -7,7 +7,7 @@ import { CartesianGrid } from './CartesianGrid';
 import { CheckeredMargin } from './GridLines';
 import { LayoutGridCondensed, LayoutSubgrid } from './LayoutGrid';
 
-const Wrapper = styled(LayoutSubgrid)<{
+const Wrapper = styled(LayoutSubgrid) <{
   $topBorder?: boolean;
 }>`
   overflow-x: clip;
@@ -19,14 +19,14 @@ const Wrapper = styled(LayoutSubgrid)<{
     `}
 `;
 
-const Inner = styled(motion.div)<{ $fullWidth?: boolean }>`
+const Inner = styled(motion.div) <{ $fullWidth?: boolean }>`
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-width: var(--ge-max-width-page);
+  max-width: var(--max-width-page);
   width: 100%;
-  padding: var(--ge-row-padding-y) var(--ge-row-padding-x);
+  padding: var(--row-padding-y) var(--row-padding-x);
   min-width: 0;
   position: relative;
   justify-self: center;

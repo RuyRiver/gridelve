@@ -1,0 +1,27 @@
+/*
+ * Gridelve CSS Variable → Your Project's Token Mapping
+ * Use this file to map Gridelve's internal CSS variables to your project's tokens.
+ */
+
+:root {
+  /* Grid Layout Constraints */
+  --max-width-grid: 1840px;
+  --max-width-grid-condensed: 1536px;
+  --max-width-page: 1240px;
+
+  /* Grid Colors */
+  --grid-major: color-mix(var(--border), transparent 50%);
+  --grid-minor: color-mix(var(--border), transparent 5%);
+
+  /* Backgrounds */
+  --bg-primary: var(--background);
+  --bg-secondary: var(--card);
+
+  /* Highlight */
+  --highlight-color: var(--primary-authority);
+  --highlight-color-05: color-mix(var(--highlight-color) 15%, transparent);
+  --highlight-color-20: color-mix(var(--highlight-color) 20%, transparent);
+
+  /* Foreground for text */
+  --fg-primary: var(--foreground);
+}

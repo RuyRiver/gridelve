@@ -24,13 +24,13 @@ export interface GridelveTheme {
 export const defaultDarkTheme: GridelveTheme = {
   name: 'dark',
   gridColor: {
-    major: 'var(--ge-grid-major)',
-    minor: 'var(--ge-grid-minor)'
+    major: 'var(--grid-major)',
+    minor: 'var(--grid-minor)'
   },
-  highlightColor: 'var(--ge-highlight-color)',
-  highlightColor05: 'var(--ge-highlight-color-05)',
-  highlightColor20: 'var(--ge-highlight-color-20)',
-  backgroundColor: 'var(--ge-bg-primary)'
+  highlightColor: 'var(--highlight-color)',
+  highlightColor05: 'var(--highlight-color-05)',
+  highlightColor20: 'var(--highlight-color-20)',
+  backgroundColor: 'var(--bg-primary)'
 };
 
 /**
@@ -39,11 +39,11 @@ export const defaultDarkTheme: GridelveTheme = {
 export const defaultLightTheme: GridelveTheme = {
   name: 'light',
   gridColor: {
-    major: 'var(--ge-grid-major)',
-    minor: 'var(--ge-grid-minor)'
+    major: 'var(--grid-major)',
+    minor: 'var(--grid-minor)'
   },
-  highlightColor: 'var(--ge-highlight-color)',
-  highlightColor05: 'var(--ge-highlight-color-05)',
-  highlightColor20: 'var(--ge-highlight-color-20)',
-  backgroundColor: 'var(--ge-bg-primary)'
+  highlightColor: 'var(--highlight-color)',
+  highlightColor05: 'var(--highlight-color-05)',
+  highlightColor20: 'var(--highlight-color-20)',
+  backgroundColor: 'var(--bg-primary)'
 };

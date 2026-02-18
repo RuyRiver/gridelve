@@ -24,7 +24,7 @@ export interface LayoutGridProps {
  */
 export const LayoutGrid = styled.div<LayoutGridProps>`
   --columns: ${({ columns }) => columns || 12};
-  --content-width: min(var(--ge-grid-width-limit), var(--ge-max-width-grid));
+  --content-width: min(var(--grid-width-limit), var(--max-width-grid));
   --content: repeat(var(--columns), calc(var(--content-width) / var(--columns)));
 
   display: grid;
@@ -41,7 +41,7 @@ export interface LayoutSubgridProps {
    * If true, stacks on the same grid row as siblings (for layering).
    */
   'data-pile'?: boolean;
-  
+
   /**
    * If true, uses individual columns instead of subgrid.
    */
@@ -85,6 +85,6 @@ export const LayoutSubgrid = styled.div<LayoutSubgridProps>`
  * A narrower variant of LayoutGrid for condensed content areas.
  */
 export const LayoutGridCondensed = styled(LayoutGrid)`
-  --content-width: min(var(--ge-grid-condensed-limit), var(--ge-max-width-grid-condensed));
+  --content-width: min(var(--grid-condensed-limit), var(--max-width-grid-condensed));
   grid-column: 2 / -2;
 `;

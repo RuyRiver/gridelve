@@ -49,9 +49,9 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     html, body {
-      background-color: var(--ge-bg-primary);
-      color: var(--ge-fg-primary, #e4e6ec);
-      font-family: var(--ge-font-sans);
+      background-color: var(--bg-primary);
+      color: var(--fg-primary, #e4e6ec);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -66,12 +66,12 @@ export const GlobalStyle = createGlobalStyle`
     }
 
     *:focus-visible {
-      outline: 2px solid var(--ge-highlight-color);
+      outline: 2px solid var(--highlight-color);
       outline-offset: 2px;
     }
 
     *::selection {
-      background: var(--ge-highlight-color-20);
+      background: var(--highlight-color-20);
     }
 
     p {
@@ -92,36 +92,36 @@ export const GlobalStyle = createGlobalStyle`
        */
 
       /* Grid Dimensions & Spacing */
-      --ge-max-width-grid: 1840px;
-      --ge-max-width-grid-condensed: 1536px;
-      --ge-max-width-page: 1240px;
-      --ge-row-padding-y: 80px;
-      --ge-row-padding-x: 40px;
-      --ge-grid-width-limit: 96%;
-      --ge-grid-condensed-limit: calc(100% - 24px);
+      --max-width-grid: 1840px;
+      --max-width-grid-condensed: 1536px;
+      --max-width-page: 1240px;
+      --row-padding-y: 80px;
+      --row-padding-x: 40px;
+      --grid-width-limit: 96%;
+      --grid-condensed-limit: calc(100% - 24px);
       
       /* Grid Colors */
-      --ge-grid-major: #3a3a4a;
-      --ge-grid-minor: #2a2a3a;
+      --grid-major: var(--border);
+      --grid-minor: color-mix(in srgb, var(--destructive), transparent 50%);
       
       /* Backgrounds */
-      --ge-bg-primary: #14141c;
-      --ge-bg-secondary: #1a1a24;
+      --bg-primary: var(--background);
+      --bg-secondary: var(--card);
       
       /* Highlight Colors */
-      --ge-highlight-color: #f5c0c0;
-      --ge-highlight-color-05: color-mix(in srgb, var(--ge-highlight-color) 5%, transparent);
-      --ge-highlight-color-20: color-mix(in srgb, var(--ge-highlight-color) 20%, transparent);
+      --highlight-color: var(--primary-authority);
+      --highlight-color-05: color-mix(var(--highlight-color) 5%, transparent);
+      --highlight-color-20: color-mix(var(--highlight-color) 20%, transparent);
 
       /* Typography Slots */
-      --ge-font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-      --ge-font-serif: 'Playfair Display', ui-serif, Georgia, serif;
-      --ge-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
       /* Technical Elements */
-      --ge-cartesian-size: 32px;
-      --ge-paper-opacity: 0.15;
-      --ge-paper-blend: overlay;
+      --cartesian-size: 32px;
+      --paper-opacity: 0.15;
+      --paper-blend: overlay;
     }
   }
 

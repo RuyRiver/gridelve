@@ -19,7 +19,7 @@ const UnitGrid = styled.div`
       white calc(100% - 1px),
       white
     );
-  mask-size: var(--ge-cartesian-size) var(--ge-cartesian-size);
+  mask-size: var(--cartesian-size) var(--cartesian-size);
   mask-position: bottom center;
 `;
 
